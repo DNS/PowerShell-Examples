@@ -12,6 +12,7 @@ Set-PSReadLineOption -PredictionViewStyle ListView
 Set-PSReadLineOption -PredictionViewStyle InlineView
 
 # show all options instead of a single item
+Set-PSReadLineOption -EditMode Windows
 Set-PSReadLineOption -EditMode Emacs
 
 # Shortcut
