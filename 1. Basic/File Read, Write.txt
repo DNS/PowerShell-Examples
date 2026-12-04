@@ -18,7 +18,7 @@ Get-Content file1.txt, file2.txt | Add-Content file5.tx
 # read text
 Get-Content file.txt
 
-# read & write binary with 10mb read buffer
+# read & write binary with whole buffer & 10mb read buffer
 Get-Content -Path file1.exe -Raw -AsByteStream | Set-Content file2.exe -AsByteStream
 Get-Content -Path file1.exe -ReadCount 10MB -AsByteStream | Set-Content file2.exe -AsByteStream
 
