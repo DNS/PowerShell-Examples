@@ -19,7 +19,8 @@ Get-Content file1.txt, file2.txt | Add-Content file5.tx
 Get-Content .\file.txt
 
 # read & write binary
-Get-Content .\file1.exe -AsByteStream | Set-Content .\file2.exe -AsByteStream -OutBuffer 50MB
+Get-Content -Raw .\file1.exe -AsByteStream | Set-Content .\file2.exe -AsByteStream
+Get-Content -Raw .\file1.exe -AsByteStream | Set-Content .\file2.exe -AsByteStream -OutBuffer 50MB
 
 
 # read per line
