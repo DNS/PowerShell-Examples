@@ -16,30 +16,30 @@ Get-Content file1.txt, file2.txt | Add-Content file5.tx
 #########################
 
 # read text
-Get-Content .\file.txt
+Get-Content file.txt
 
-# read & write binary
-Get-Content -Raw .\file1.exe -AsByteStream | Set-Content .\file2.exe -AsByteStream
-Get-Content -Raw .\file1.exe -AsByteStream | Set-Content .\file2.exe -AsByteStream -OutBuffer 50MB
+# read & write binary with 10mb read buffer
+Get-Content -Path file1.exe -Raw -AsByteStream | Set-Content file2.exe -AsByteStream
+Get-Content -Path file1.exe -ReadCount 10MB -AsByteStream | Set-Content file2.exe -AsByteStream
 
 
 # read per line
 1..1000 | %{ $_ >> test.txt }
-Get-Content .\test.txt | % { $_  + ' !' }
+Get-Content test.txt | % { $_  + ' !' }
 
 # read every 5 lines
-Get-Content .\test.txt -ReadCount 5 | %{ $_ + ' !' }
+Get-Content test.txt -ReadCount 5 | %{ $_ + ' !' }
 
 # read by specifying delimiter, default: "`n"
-'aaa%%bbb%%' | Out-File .\test.txt
-Get-Content .\test.txt -Delimiter '%%' | %{ $_ + '!' }
+'aaa%%bbb%%' | Out-File test.txt
+Get-Content test.txt -Delimiter '%%' | %{ $_ + '!' }
 
 # read whole files
-Get-Content .\test.txt -Raw | % { $_  + ' !' }
-Get-Content .\test.txt -ReadCount 0 | %{ $_ + ' !' }
+Get-Content test.txt -Raw | % { $_  + ' !' }
+Get-Content test.txt -ReadCount 0 | %{ $_ + ' !' }
 
 # read buffer for large files
-Get-Content .\large-file.bin -AsByteStream -OutBuffer 50MB
+Get-Content large-file.bin -AsByteStream -OutBuffer 50MB
 
 #########################
 
