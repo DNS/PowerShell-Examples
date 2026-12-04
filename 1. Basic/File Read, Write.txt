@@ -10,7 +10,7 @@ New-Item file.txt
 'World' | Add-Content file3.txt -NoNewline
 
 Get-Content file1.txt, file2.txt | Set-Content file4.txt
-Get-Content file1.txt, file2.txt | Add-Content file5.txt
+Get-Content file1.txt, file2.txt | Add-Content file5.tx
 
 
 #########################
@@ -18,8 +18,8 @@ Get-Content file1.txt, file2.txt | Add-Content file5.txt
 # read text
 Get-Content .\file.txt
 
-# read binary
-Get-Content .\file.exe -AsByteStream
+# read & write binary
+Get-Content .\file1.exe -AsByteStream | Set-Content .\file2.exe -AsByteStream -OutBuffer 50MB
 
 
 # read per line
